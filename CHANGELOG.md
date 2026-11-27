@@ -13,6 +13,8 @@ Já aplicado na impressora de teste e no pacote. Vai na próxima imagem.
 - Vibração: depois de medir, o Hi Painel recalcula com o **algoritmo oficial do Klipper** na própria Hi e oferece 3 perfis, **Alta / Média / Rápida**, com a aceleração segura de cada um. O Calibrar tudo usa o perfil escolhido. O painel entende o formato da base 1.1.0.74 (só o melhor shaper + CSV novo), e o nome "2hump_ei" não é mais cortado. A preferência por mzv foi tentada e retirada, porque medido na Hi ele vibra 4 a 6 vezes mais.
 - Nada de localização foi alterado (G28, z_align, z_offset, prtouch, NEXT_HOMEZ_NACCU).
 
+- **Motores X/Y em proteção (27/11):** o `START_PRINT` começa com `HI_CHECA_MOTORES` (módulo `klippy/extras/hi_motores.py`). Ele consulta os dois motores pelo comando da Creality e, se algum estiver em proteção (key789, erro de rastreamento), para a impressão antes do home com uma mensagem clara, em vez do key22 "No trigger". Para recuperar sem desligar a impressora: macro `HI_RECUPERAR_MOTORES` (reinicia as placas dos motores + `FIRMWARE_RESTART`, nada se move) ou **Hi Painel > Ajustes > Recuperar motores**. Limpar o código de erro não basta: a proteção só sai reiniciando a placa do motor.
+
 ### Ventoinha da peça
 - M106 escala por `fan0_max_pct`. O padrão é 50%, igual à Creality (`scripts/macro_ventoinha.py`).
 

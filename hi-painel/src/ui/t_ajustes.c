@@ -15,6 +15,9 @@ int  hi_brilho_atual(void);
 
 static void reiniciar_fw(void *u) { (void)u; hi_gcode("FIRMWARE_RESTART"); hi_reiniciando("FIRMWARE_RESTART", NULL); }
 static void ev_reiniciar(lv_event_t *e) { (void)e; if (hi_ocupada(&hi_e)) { hi_toast("Indisponível durante a impressão", COR_AVISO); return; } hi_confirmar("Reiniciar o Klipper?", "Reinicia o firmware (FIRMWARE_RESTART). Leva uns 20 s.", "Reiniciar", COR_AVISO, reiniciar_fw, NULL); }
+/* 27/11: motor X/Y em protecao (key789) -> home falha com key22 "No trigger". Reinicia as placas dos motores + FIRMWARE_RESTART. */
+static void recuperar_mot(void *u) { (void)u; hi_gcode("HI_RECUPERAR_MOTORES"); hi_reiniciando("Recuperar motores", NULL); }
+static void ev_recuperar(lv_event_t *e) { (void)e; if (hi_ocupada(&hi_e)) { hi_toast("Indisponível durante a impressão", COR_AVISO); return; } hi_confirmar("Recuperar motores?", "Reinicia as placas dos motores X e Y e o Klipper. Use se o home falhar (\"No trigger\", key22/key789). Nada se move.", "Recuperar", COR_AVISO, recuperar_mot, NULL); }
 static void reboot_sis(void *u) { (void)u; hi_toast("Reiniciando a impressora...", COR_AVISO); system("sync; (sleep 2; reboot) &"); }
 static void ev_reboot(lv_event_t *e) { (void)e; if (hi_ocupada(&hi_e)) { hi_toast("Indisponível durante a impressão", COR_AVISO); return; } hi_confirmar("Reiniciar a impressora?", "Reinicia o sistema inteiro (leva ~1 min).", "Reiniciar", COR_AVISO, reboot_sis, NULL); }
 static void ev_sair(lv_event_t *e) { (void)e; if (hi_sair_cb) hi_sair_cb(); }
@@ -44,6 +47,7 @@ lv_obj_t *tela_ajustes(void)
       hi_ao_clicar(hi_item(l, LV_SYMBOL_SETTINGS, p ? COR_AVISO : COR_OK, "Manutenção", m), tela_manutencao); }
     hi_ao_clicar(hi_item(l, LV_SYMBOL_LIST, COR_TEXTO2, "Sobre", "versões, sistema, memória"), tela_sobre);
     lv_obj_add_event_cb(hi_item(l, LV_SYMBOL_USB, COR_AVISO, "Exportar logs", "copia os logs para o pendrive"), ev_exportar, LV_EVENT_CLICKED, NULL);
+    lv_obj_add_event_cb(hi_item(l, LV_SYMBOL_WARNING, COR_AVISO, "Recuperar motores", "se o home falhar (key22)"), ev_recuperar, LV_EVENT_CLICKED, NULL);
     lv_obj_add_event_cb(hi_item(l, LV_SYMBOL_REFRESH, COR_AVISO, "Reiniciar o Klipper", "FIRMWARE_RESTART"), ev_reiniciar, LV_EVENT_CLICKED, NULL);
     lv_obj_add_event_cb(hi_item(l, LV_SYMBOL_POWER, COR_ERRO, "Reiniciar a impressora", "reinicia o sistema"), ev_reboot, LV_EVENT_CLICKED, NULL);
     lv_obj_add_event_cb(hi_item(l, LV_SYMBOL_HOME, COR_TEXTO2, "Voltar para a tela Creality", "Wi-Fi, atualização, self-check, CFS"), ev_sair, LV_EVENT_CLICKED, NULL);
