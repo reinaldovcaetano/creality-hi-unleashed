@@ -20,7 +20,7 @@ sensor de pressão (`prtouch_v3`) e o home preciso (`NEXT_HOMEZ_NACCU`).
 |---|---|---|---|
 | `[z_tilt] retry_tolerance` | 0.1 | **0.03** | 0,1 mm deixava a mesa parar torta (log: 0,051 mm); valores comuns 0,01–0,04 |
 | `[bed_mesh] probe_count` | 9,9 | **7,7** | mesa da Hi é uma curva suave; 49 pontos ≈ 40% mais rápido em toda impressão |
-| `[nozzle_clear] clear_cnt` | 10 | 10 | foi 6 em 13/11; voltou a 10 em 27/11 (com 6 ficava filamento no bico) |
+| `[nozzle_clear] clear_cnt` | 10 | **12** | foi 6 em 13/11 (ficava filamento no bico); 12 a pedido do usuário em 27/11 |
 | `START_PRINT` | sempre mede | `variable_skip_mesh` | o Hi Painel pode imprimir com a malha salva |
 | `G29` | 60 °C fixo | `G29 BED=<temp>` (`scripts/macro_g29_temp.py`) | malha medida na temperatura de uso; sem `BED` = original |
 | Shaper | 2hump_ei | ~~mzv~~ → **o recomendado pela medição** | a troca para mzv foi **desfeita** na mesma noite: ver "Vibração na base 1.1.0.74" abaixo |
