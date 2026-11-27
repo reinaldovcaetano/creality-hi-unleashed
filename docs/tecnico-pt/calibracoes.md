@@ -121,9 +121,17 @@ sensor de pressão (`prtouch_v3`) e o home preciso (`NEXT_HOMEZ_NACCU`).
   2. rode `/etc/init.d/webrtc enable`, `/etc/init.d/webrtc start` e `/etc/init.d/app restart`.
   - Atenção: o `hi-ajustes` reaplica a função `sistema` no boot. Para desativar de vez, comente a chamada a `sistema` nele.
 
+## Malha adaptativa (só na área da peça)
+
+- **Onde:** `START_PRINT`, no ramo que mede a malha (sem "Usar malha salva"), chama a `HI_MALHA_AREA` (`scripts/macro_malha_area.py`, idempotente).
+- **Como funciona:** o Orca escreve `EXCLUDE_OBJECT_DEFINE` com o contorno de cada peça antes do `START_PRINT`. A macro pega o retângulo que cobre todas as peças, soma `margem` (10 mm), limita à área da malha (10..250), garante pelo menos 30 mm por eixo e mede com 1 ponto a cada `passo` (30 mm), de 4 a 7 por eixo (o bicubic precisa de 4). O resultado vai para o perfil `area` e **não é gravado** (não sobrescreve a malha completa `default`).
+- **Por que não `ADAPTIVE=1`:** o Klipper da Creality (`09faed31-dirty`) é anterior a essa função. Ele aceita `MESH_MIN`, `MESH_MAX` e `PROBE_COUNT` e volta à configuração original a cada `BED_MESH_CALIBRATE`.
+- **Simulação conferida na Hi (sem mover):** cubo de 20 mm no centro → X/Y 110–150, 4×4; duas peças → 10–190 × 20–160, 7×6; peça no canto → 220–250 × 10–40, 4×4 (não passa do limite); peça do tamanho da mesa → 10–250, 7×7; sem contornos ou `ativo=0` → mesa inteira.
+- **Para voltar atrás:** `SET_GCODE_VARIABLE MACRO=HI_MALHA_AREA VARIABLE=ativo VALUE=0` (até reiniciar) ou `variable_ativo: 0` no `gcode_macro.cfg`.
+
 ## Falta testar na prática
 
-- Uma impressão com "Medir malha e imprimir" e outra com "Usar malha salva".
+- Uma impressão com "Medir malha e imprimir" (agora com a malha só na área da peça) e outra com "Usar malha salva".
 - ~~Um Z tilt com a tolerância de 0,03~~: feito em 27/11, com 3 novas tentativas (0,262 → 0,112 → 0,065 → 0,016 mm).
 - Uma medição nova de vibração pelo painel (formato novo, gráfico e Aplicar).
 - `G29 BED=` com temperatura diferente de 60 °C. Em 27/11, `G29 BED=80` deixou a mesa com alvo 0 durante a malha (o Klipper passava `BED` como `"=80"`). **Corrigido** em `scripts/macro_g29_temp.py`. A leitura do valor foi conferida na Hi com uma macro de teste que só calcula (BED=80 → 80, B75 → 75, vazio → 60 sem esperar, BED=200 → 60). Falta uma malha real com `G29 BED=80`, conferindo no `klippy.log` (linhas Stats) que o alvo da mesa fica em 80.
