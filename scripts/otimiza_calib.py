@@ -13,7 +13,6 @@ def sec(s, nome, chave, valor, nota):
 if p.endswith("printer.cfg"):
     s = sec(s, "z_tilt", "retry_tolerance", "0.03", "era 0.1 (nivela os dois Z bem mais fino)")
     s = sec(s, "bed_mesh", "probe_count", "7,7", "era 9,9 (mesa suave: ~40% mais rápido)")
-    s = sec(s, "nozzle_clear", "clear_cnt", "6", "era 10 passadas na limpeza do bico")
 else:
     ini = s.index("[gcode_macro START_PRINT]\nvariable_prepare: 0\n")
     if "variable_skip_mesh" not in s:

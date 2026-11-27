@@ -5,7 +5,7 @@
 Já aplicado na impressora de teste e no pacote. Vai na próxima imagem.
 
 ### Calibrações
-- `[z_tilt] retry_tolerance` 0,1 → 0,03; `[bed_mesh] probe_count` 9×9 → 7×7; limpeza do bico 10 → 6 passadas (`scripts/otimiza_calib.py`).
+- `[z_tilt] retry_tolerance` 0,1 → 0,03; `[bed_mesh] probe_count` 9×9 → 7×7(`scripts/otimiza_calib.py`). A limpeza do bico chegou a ir de 10 para 6 passadas, mas **voltou para 10** (27/11): com 6 ficava filamento no bico na hora da malha.
 - `G29 BED=<temp>`: malha medida na temperatura de uso. Sem `BED`, fica igual ao original (`scripts/macro_g29_temp.py`).
   - **Correção (27/11):** o Klipper lê `G29 BED=80` como `BED="=80"` (comando no estilo G-code), então a versão de 13/11 virava 0 e **desligava a mesa** durante a malha. Agora o "=" é ignorado, `G29 B80` também vale, valores fora de 40–110 °C viram 60 e o console mostra "G29: mesa da malha N C". O script atualiza tanto a macro original quanto a de 13/11.
 - `START_PRINT` com `variable_skip_mesh`: permite imprimir com a malha salva.
