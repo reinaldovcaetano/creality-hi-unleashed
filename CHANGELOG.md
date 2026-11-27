@@ -7,6 +7,7 @@ Já aplicado na impressora de teste e no pacote. Vai na próxima imagem.
 ### Calibrações
 - `[z_tilt] retry_tolerance` 0,1 → 0,03; `[bed_mesh] probe_count` 9×9 → 7×7; limpeza do bico 10 → 6 passadas (`scripts/otimiza_calib.py`).
 - `G29 BED=<temp>`: malha medida na temperatura de uso. Sem `BED`, fica igual ao original (`scripts/macro_g29_temp.py`).
+  - **Correção (27/11):** o Klipper lê `G29 BED=80` como `BED="=80"` (comando no estilo G-code), então a versão de 13/11 virava 0 e **desligava a mesa** durante a malha. Agora o "=" é ignorado, `G29 B80` também vale, valores fora de 40–110 °C viram 60 e o console mostra "G29: mesa da malha N C". O script atualiza tanto a macro original quanto a de 13/11.
 - `START_PRINT` com `variable_skip_mesh`: permite imprimir com a malha salva.
 - Vibração: depois de medir, o Hi Painel recalcula com o **algoritmo oficial do Klipper** na própria Hi e oferece 3 perfis, **Alta / Média / Rápida**, com a aceleração segura de cada um. O Calibrar tudo usa o perfil escolhido. O painel entende o formato da base 1.1.0.74 (só o melhor shaper + CSV novo), e o nome "2hump_ei" não é mais cortado. A preferência por mzv foi tentada e retirada, porque medido na Hi ele vibra 4 a 6 vezes mais.
 - Nada de localização foi alterado (G28, z_align, z_offset, prtouch, NEXT_HOMEZ_NACCU).
@@ -24,6 +25,10 @@ Já aplicado na impressora de teste e no pacote. Vai na próxima imagem.
   - deslizador de velocidade real.
 - Tela "Reiniciando o Klipper", que espera ele ficar pronto.
 - O painel consulta mais devagar quando está escondido.
+
+### Testes e ferramentas
+- `hi-painel/tests/rodar-teste-filamentos.sh`: testa o banco de filamentos do Hi Painel no computador (novo, editar, ativar, apagar, arquivo corrompido), sem mexer na Hi.
+- `scripts/backup-hi.sh`: backup manual das configurações da Hi por SSH (`HI_IP=... scripts/backup-hi.sh`).
 
 ### Sistema
 - O log do Klipper não grava as consultas de leitura. Caiu de ~250 para ~40 MB/dia (`scripts/webhooks_menos_log.py`).

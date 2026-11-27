@@ -124,8 +124,8 @@ sensor de pressão (`prtouch_v3`) e o home preciso (`NEXT_HOMEZ_NACCU`).
 ## Falta testar na prática
 
 - Uma impressão com "Medir malha e imprimir" e outra com "Usar malha salva".
-- Um Z tilt, para ver quantas tentativas leva com a tolerância de 0,03.
+- ~~Um Z tilt com a tolerância de 0,03~~: feito em 27/11, com 3 novas tentativas (0,262 → 0,112 → 0,065 → 0,016 mm).
 - Uma medição nova de vibração pelo painel (formato novo, gráfico e Aplicar).
-- `G29 BED=` com temperatura diferente de 60 °C (esperando a mesa aquecer).
+- `G29 BED=` com temperatura diferente de 60 °C. Em 27/11, `G29 BED=80` deixou a mesa com alvo 0 durante a malha (o Klipper passava `BED` como `"=80"`). **Corrigido** em `scripts/macro_g29_temp.py`. A leitura do valor foi conferida na Hi com uma macro de teste que só calcula (BED=80 → 80, B75 → 75, vazio → 60 sem esperar, BED=200 → 60). Falta uma malha real com `G29 BED=80`, conferindo no `klippy.log` (linhas Stats) que o alvo da mesa fica em 80.
 - ~~Um boot completo~~: feito em 13/11 às 19h. O SSH subiu na 2222, a 22 ficou fechada e o NTP.br funcionou. **O web-server e o webrtc voltaram**, porque o Monitor da Creality os religa. Corrigido com programas vazios: ver abaixo. Falta mais um boot para confirmar.
 - Uma queda de energia real durante a impressão.
